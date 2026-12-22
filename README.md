@@ -23,10 +23,10 @@ npm run dev
    `20261222195100_core_workflow_rpcs.sql`. Use the Supabase SQL Editor or
    Supabase CLI, after confirming the project has no conflicting public-schema
    tables.
-4. Provision the first administrator through Supabase Auth. Public sign-up is
-   disabled unless `VITE_ENABLE_PUBLIC_SIGNUP=true` is explicitly set. Public
-   registration should remain off until tenant onboarding and abuse controls
-   are ready.
+4. Provision the first administrator through Supabase Auth. The example enables
+   the public sign-up UI with `VITE_ENABLE_PUBLIC_SIGNUP=true`; set it to
+   `false` for invite/admin-only access. Public sign-up also needs to be enabled
+   in Supabase Auth settings. Keep email confirmation and abuse controls enabled.
 5. Restart the Vite development server after changing environment variables.
 
 When running with `npm run dev`, the sign-in page includes a developer-only
@@ -36,9 +36,10 @@ business workspace from Supabase.
 
 Only the Supabase publishable/anon key belongs in this browser app. Never put a
 service-role key or other server secret in a `VITE_*` variable.
-`VITE_ENABLE_PUBLIC_SIGNUP` only controls the sign-up UI; enforce the actual
-registration policy in Supabase Auth settings as well, and enable email
-confirmation for public registration.
+`VITE_ENABLE_PUBLIC_SIGNUP` controls the sign-up UI and whether phone OTP can
+create a new account. Supabase Auth settings must also allow public
+registration. Enable email confirmation and configure abuse controls before
+launching publicly.
 
 ## AI assistant
 
