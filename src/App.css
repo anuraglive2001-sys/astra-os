@@ -7820,3 +7820,26 @@ tbody tr:hover {
     animation: none;
   }
 }
+
+.topbar-right .topbar-shortcut.topbar-signout {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+@media (max-width: 850px) {
+  .topbar-right .topbar-shortcut.topbar-signout {
+    width: 35px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .topbar-signout span {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .topbar-user {
+    display: none;
+  }
+}

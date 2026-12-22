@@ -1237,6 +1237,10 @@ function AppWorkspace({ auth }) {
     setBookingDetail(null);
   };
   const notify = (message) => setToast(message);
+  const handleSignOut = async () => {
+    const error = await auth.signOut();
+    if (error) notify(`Sign out failed: ${error.message}`);
+  };
   const saveDashboardTargets = (event) => {
     event.preventDefault();
     const bookings = Number(targetDraft.bookings);
@@ -3817,10 +3821,7 @@ function AppWorkspace({ auth }) {
               className="sidebar-logout"
               title={auth.isGuest ? "Exit guest mode" : "Sign out"}
               type="button"
-              onClick={async () => {
-                const error = await auth.signOut();
-                if (error) notify(`Sign out failed: ${error.message}`);
-              }}
+              onClick={handleSignOut}
             >
               <LogOut size={16} />
               {sidebarOpen && <span>{auth.isGuest ? "Exit guest mode" : "Sign out"}</span>}
@@ -3914,6 +3915,18 @@ function AppWorkspace({ auth }) {
                 <small>{profileRole}</small>
               </div>
             </div>
+            {(auth.isGuest || !auth.isDemo) && (
+              <button
+                aria-label={auth.isGuest ? "Exit guest mode" : "Sign out"}
+                className="topbar-shortcut topbar-signout"
+                onClick={handleSignOut}
+                title={auth.isGuest ? "Exit guest mode" : "Sign out"}
+                type="button"
+              >
+                <LogOut size={16} />
+                <span>{auth.isGuest ? "Exit guest mode" : "Sign out"}</span>
+              </button>
+            )}
           </div>
         </header>
 
